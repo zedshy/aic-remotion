@@ -1,0 +1,39 @@
+.chromatic-title-wrapper {
+	position: relative;
+	display: inline-block;
+}
+
+.chromatic-layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	white-space: nowrap;
+}
+
+.chromatic-red {
+	color: #ff0000;
+	mix-blend-mode: screen;
+	opacity: 0.3;
+	z-index: 1;
+}
+
+.chromatic-green {
+	color: #00ff00;
+	mix-blend-mode: screen;
+	opacity: 0.3;
+	z-index: 2;
+}
+
+.chromatic-blue {
+	color: #0000ff;
+	mix-blend-mode: screen;
+	opacity: 0.3;
+	z-index: 3;
+}
+
+.chromatic-main {
+	position: relative;
+	z-index: 10;
+}

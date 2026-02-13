@@ -1,0 +1,85 @@
+.network-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 2;
+	opacity: 0.4; /* Low opacity for premium feel */
+}
+
+.network-svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+/* Connection lines */
+.network-line {
+	stroke: #00ffff;
+	stroke-width: 1;
+	fill: none;
+	opacity: 0.2;
+	transition: opacity 0.3s ease-out;
+	filter: drop-shadow(0 0 2px rgba(0, 255, 255, 0.5));
+}
+
+/* Node styling */
+.node {
+	fill: #00ffff;
+	filter: drop-shadow(0 0 3px rgba(0, 255, 255, 0.8));
+	transition: opacity 0.3s ease-out;
+}
+
+.node-glow {
+	fill: #00ffff;
+	filter: blur(3px);
+	opacity: 0.3;
+}
+
+/* Subtle animation for alive feeling */
+@keyframes nodePulse {
+	0%, 100% {
+		opacity: 0.4;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.7;
+		transform: scale(1.1);
+	}
+}
+
+/* Additional subtle effects */
+.network-overlay::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: radial-gradient(
+		circle at 50% 50%,
+		rgba(0, 255, 255, 0.02) 0%,
+		transparent 50%
+	);
+	pointer-events: none;
+	animation: subtleGlow 8s ease-in-out infinite;
+}
+
+@keyframes subtleGlow {
+	0%, 100% {
+		opacity: 0.3;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
+
+/* Ensure smooth rendering */
+.network-svg * {
+	shape-rendering: geometricPrecision;
+}

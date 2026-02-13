@@ -1,0 +1,224 @@
+.title-reveal-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	position: relative;
+	z-index: 10;
+}
+
+.main-sequence-container {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.title-wrapper {
+	position: relative;
+	display: inline-block;
+}
+
+.title-text {
+	font-family: 'Arial Black', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+	font-weight: 900;
+	font-size: 120px;
+	text-transform: uppercase;
+	letter-spacing: 25px;
+	color: #00ffff;
+	text-align: center;
+	white-space: nowrap;
+	position: relative;
+	text-shadow: 
+		0 0 10px rgba(0, 255, 255, 0.8),
+		0 0 20px rgba(0, 255, 255, 0.6),
+		0 0 30px rgba(0, 255, 255, 0.4),
+		0 0 40px rgba(0, 255, 255, 0.3),
+		0 0 60px rgba(0, 255, 255, 0.2);
+	filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5));
+}
+
+.main-text {
+	position: relative;
+	z-index: 4;
+}
+
+/* Neon outer glow with multiple box-shadow layers */
+.title-text .letter {
+	display: inline-block;
+	position: relative;
+	box-shadow: 
+		0 0 5px rgba(0, 255, 255, 0.8),
+		0 0 10px rgba(0, 255, 255, 0.6),
+		0 0 15px rgba(0, 255, 255, 0.4),
+		0 0 20px rgba(0, 255, 255, 0.3),
+		0 0 30px rgba(0, 255, 255, 0.2),
+		0 0 40px rgba(0, 255, 255, 0.15),
+		inset 0 0 10px rgba(0, 255, 255, 0.1);
+	transition: all 0.1s ease-out;
+}
+
+/* Pulse effect after reveal - uses CSS variable for intensity */
+.title-wrapper {
+	filter: brightness(calc(var(--pulse-intensity, 1))) 
+	        drop-shadow(0 0 calc(20px * var(--pulse-intensity, 1)) rgba(0, 255, 255, 0.5))
+	        drop-shadow(0 0 calc(40px * var(--pulse-intensity, 1)) rgba(0, 255, 255, 0.3));
+}
+
+/* RGB Glitch Split Effect */
+.glitch-layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.glitch-red {
+	color: #ff0000;
+	z-index: 1;
+	transform: translateX(calc(var(--glitch-intensity, 0) * -3px));
+	opacity: calc(var(--glitch-intensity, 0) * 0.5);
+	mix-blend-mode: screen;
+}
+
+.glitch-green {
+	color: #00ff00;
+	z-index: 2;
+	transform: translateX(calc(var(--glitch-intensity, 0) * 3px));
+	opacity: calc(var(--glitch-intensity, 0) * 0.5);
+	mix-blend-mode: screen;
+}
+
+.glitch-blue {
+	color: #0000ff;
+	z-index: 3;
+	transform: translateX(calc(var(--glitch-intensity, 0) * -1.5px)) 
+	           translateY(calc(var(--glitch-intensity, 0) * 2px));
+	opacity: calc(var(--glitch-intensity, 0) * 0.4);
+	mix-blend-mode: screen;
+}
+
+/* Glitch animation keyframes */
+@keyframes glitch {
+	0% {
+		transform: translate(0);
+	}
+	20% {
+		transform: translate(-2px, 2px);
+	}
+	40% {
+		transform: translate(-2px, -2px);
+	}
+	60% {
+		transform: translate(2px, 2px);
+	}
+	80% {
+		transform: translate(2px, -2px);
+	}
+	100% {
+		transform: translate(0);
+	}
+}
+
+/* Subtle flicker effect */
+@keyframes flicker {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.98;
+	}
+}
+
+/* Letter reveal animation */
+.letter {
+	display: inline-block;
+	transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* Subtitle styling */
+.subtitle {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	margin-top: 180px; /* Position below main title */
+	font-family: 'Arial', 'Helvetica Neue', 'Helvetica', sans-serif;
+	font-weight: 700;
+	font-size: 42px;
+	letter-spacing: 8px;
+	text-align: center;
+	white-space: nowrap;
+	color: #dda0dd;
+	text-shadow: 
+		0 0 10px rgba(138, 43, 226, 0.8),
+		0 0 20px rgba(138, 43, 226, 0.6),
+		0 0 30px rgba(138, 43, 226, 0.4),
+		0 0 40px rgba(138, 43, 226, 0.3);
+	box-shadow: 
+		0 0 10px rgba(138, 43, 226, 0.5),
+		0 0 20px rgba(138, 43, 226, 0.3),
+		0 0 30px rgba(138, 43, 226, 0.2);
+	z-index: 5;
+	transition: all 0.3s ease-out;
+}
+
+/* Tagline styling */
+.tagline {
+	position: absolute;
+	bottom: 80px;
+	left: 50%;
+	transform: translateX(-50%);
+	font-family: 'Arial', 'Helvetica Neue', 'Helvetica', sans-serif;
+	font-weight: 600;
+	font-size: 32px;
+	letter-spacing: 6px;
+	text-align: center;
+	white-space: nowrap;
+	color: #00ffff;
+	text-shadow: 
+		0 0 10px rgba(0, 255, 255, 0.6),
+		0 0 20px rgba(0, 255, 255, 0.4),
+		0 0 30px rgba(0, 255, 255, 0.3);
+	z-index: 5;
+	filter: brightness(calc(var(--pulse-intensity, 1))) 
+	        drop-shadow(0 0 calc(15px * var(--pulse-intensity, 1)) rgba(0, 255, 255, 0.5))
+	        drop-shadow(0 0 calc(30px * var(--pulse-intensity, 1)) rgba(0, 255, 255, 0.3));
+	transition: opacity 0.5s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1920px) {
+	.title-text {
+		font-size: 100px;
+		letter-spacing: 20px;
+	}
+	.subtitle {
+		font-size: 36px;
+		margin-top: 150px;
+	}
+	.tagline {
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 1280px) {
+	.title-text {
+		font-size: 80px;
+		letter-spacing: 15px;
+	}
+	.subtitle {
+		font-size: 30px;
+		margin-top: 120px;
+		letter-spacing: 6px;
+	}
+	.tagline {
+		font-size: 24px;
+		letter-spacing: 4px;
+	}
+}

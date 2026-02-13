@@ -1,0 +1,27 @@
+.portal-ring-container {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.portal-ring-svg {
+	position: relative;
+	z-index: 1;
+}
+
+.portal-ring {
+	animation: portalPulse 2s ease-in-out infinite;
+	transform-origin: center;
+}
+
+@keyframes portalPulse {
+	0%, 100% {
+		opacity: 0.9;
+		filter: brightness(1) drop-shadow(0 0 20px rgba(0, 255, 255, 0.6));
+	}
+	50% {
+		opacity: 1;
+		filter: brightness(1.3) drop-shadow(0 0 40px rgba(0, 255, 255, 0.9));
+	}
+}
